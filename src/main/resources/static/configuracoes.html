@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurações - FinSight Santander</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="bg-red-800 w-64 min-h-screen p-4 text-white">
+            <!-- Será renderizado pelo NavigationManager -->
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <header class="bg-red-700 text-white p-6 rounded-lg mb-6">
+                <div>
+                    <h2 class="text-3xl font-bold">Configurações do Sistema</h2>
+                    <p class="text-red-100 mt-1">Personalize suas preferências e configurações do FinSight</p>
+                </div>
+            </header>
+
+            <!-- Configurações do Perfil -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Perfil do Usuário</h3>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" id="fullName" class="w-full p-3 border border-gray-300 rounded-lg" value="Usuário">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full p-3 border border-gray-300 rounded-lg" value="usuario@santander.com.br">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                            <input type="tel" id="phone" class="w-full p-3 border border-gray-300 rounded-lg" value="(11) 99999-9999">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Agência</label>
+                            <input type="text" id="agency" class="w-full p-3 border border-gray-300 rounded-lg" value="AG001">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" id="saveProfileBtn" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            Salvar Perfil
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Configurações de Notificações -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Notificações</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Alertas de Inadimplência</h4>
+                            <p class="text-sm text-gray-600">Receber notificações quando clientes ficarem inadimplentes</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="alertInadimplencia" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Reavaliações Pendentes</h4>
+                            <p class="text-sm text-gray-600">Notificar sobre clientes que precisam de reavaliação</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="alertReavaliacao" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Documentação Pendente</h4>
+                            <p class="text-sm text-gray-600">Alertar sobre documentos que precisam ser atualizados</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="alertDocumentacao" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Relatórios Semanais</h4>
+                            <p class="text-sm text-gray-600">Receber relatórios semanais por email</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="alertRelatorios" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações de Exibição -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Exibição e Interface</h3>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tema</label>
+                            <select id="themeSelect" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="light">Claro</option>
+                                <option value="dark">Escuro</option>
+                                <option value="auto">Automático</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Idioma</label>
+                            <select id="languageSelect" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="pt-BR">Português (Brasil)</option>
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Itens por Página</label>
+                            <select id="itemsPerPage" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="10">10 itens</option>
+                                <option value="25" selected>25 itens</option>
+                                <option value="50">50 itens</option>
+                                <option value="100">100 itens</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Formato de Data</label>
+                            <select id="dateFormat" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="dd/MM/yyyy" selected>DD/MM/AAAA</option>
+                                <option value="MM/dd/yyyy">MM/DD/AAAA</option>
+                                <option value="yyyy-MM-dd">AAAA-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações de Segurança -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Segurança</h3>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Senha Atual</label>
+                            <input type="password" id="currentPassword" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Digite sua senha atual">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nova Senha</label>
+                            <input type="password" id="newPassword" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Digite a nova senha">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirmar Nova Senha</label>
+                        <input type="password" id="confirmPassword" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Confirme a nova senha">
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" id="changePasswordBtn" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            Alterar Senha
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações Avançadas -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Configurações Avançadas</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Modo Desenvolvedor</h4>
+                            <p class="text-sm text-gray-600">Ativar recursos avançados para desenvolvedores</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="devMode" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Logs Detalhados</h4>
+                            <p class="text-sm text-gray-600">Registrar informações detalhadas de uso</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="detailedLogs" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900">Backup Automático</h4>
+                            <p class="text-sm text-gray-600">Fazer backup automático das configurações</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="autoBackup" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ações -->
+            <section class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold mb-4">Ações</h3>
+                <div class="flex flex-wrap gap-4">
+                    <button id="exportSettings" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        📤 Exportar Configurações
+                    </button>
+                    <button id="importSettings" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        📥 Importar Configurações
+                    </button>
+                    <button id="resetSettings" class="bg-yellow-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-700 transition-colors">
+                        🔄 Restaurar Padrões
+                    </button>
+                    <button id="saveAllSettings" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                        💾 Salvar Todas as Configurações
+                    </button>
+                </div>
+            </section>
+
+            <!-- Informações do Sistema -->
+            <section id="systemInfoSection" class="mt-6">
+                <!-- Informações do sistema serão renderizadas dinamicamente pelo JavaScript -->
+            </section>
+
+            <!-- Estatísticas do Usuário -->
+            <section id="userStatsSection" class="mt-6">
+                <!-- Estatísticas do usuário serão renderizadas dinamicamente pelo JavaScript -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/configuracoes.js"></script>
+    
+    <script>
+        // Sistema de inicialização da página de Configurações
+        console.log('=== INICIANDO PÁGINA DE CONFIGURAÇÕES ===');
+        
+        // Verificar autenticação primeiro
+        function checkAuth() {
+            const authStatus = localStorage.getItem('isAuthenticated');
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (authStatus !== 'true' || !currentUser) {
+                console.log('Usuário não autenticado, redirecionando para login...');
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            console.log('Usuário autenticado:', currentUser);
+            return true;
+        }
+        
+        // Inicializar página quando DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM carregado, verificando autenticação...');
+            
+            if (!checkAuth()) {
+                return;
+            }
+            
+            try {
+                // Inicializar NavigationManager primeiro
+                if (window.NavigationManager) {
+                    console.log('NavigationManager disponível, criando instância...');
+                    window.navigationManager = new window.NavigationManager();
+                    console.log('NavigationManager inicializado com sucesso!');
+                } else {
+                    console.error('NavigationManager não está disponível!');
+                    setupBasicNavigation();
+                }
+                
+                // Verificar se todos os módulos estão disponíveis
+                if (window.ConfiguracoesManager) {
+                    console.log('ConfiguracoesManager disponível, criando instância...');
+                    window.configuracoesManager = new window.ConfiguracoesManager();
+                    console.log('Página de configurações inicializada com sucesso!');
+                } else {
+                    console.error('ConfiguracoesManager não está disponível!');
+                    // Fallback: inicialização manual
+                    initializeManualConfiguracoes();
+                }
+            } catch (error) {
+                console.error('Erro ao inicializar página de configurações:', error);
+                // Fallback: inicialização manual
+                initializeManualConfiguracoes();
+            }
+        });
+        
+        // Função de fallback para inicialização manual
+        function initializeManualConfiguracoes() {
+            console.log('Inicializando página de configurações manual...');
+            
+            // Configurar navegação básica
+            setupBasicNavigation();
+            
+            // Configurar event listeners básicos
+            setupBasicEventListeners();
+        }
+        
+        // Configurar navegação básica
+        function setupBasicNavigation() {
+            const sidebar = document.querySelector('aside');
+            if (!sidebar) return;
+            
+            sidebar.innerHTML = `
+                <div class="mb-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-xl font-bold text-red-600">S</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold">FinSight</h1>
+                            <p class="text-xs text-red-200">Santander</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="flex flex-col gap-2">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="clientes.html" class="nav-link">
+                        <span>👥</span>
+                        <span>Clientes</span>
+                    </a>
+                    <a href="analises.html" class="nav-link">
+                        <span>🔍</span>
+                        <span>Análises</span>
+                    </a>
+                    <a href="configuracoes.html" class="nav-link active">
+                        <span>⚙️</span>
+                        <span>Configurações</span>
+                    </a>
+                    <div class="border-t border-red-600 my-4"></div>
+                    <button onclick="logout()" class="logout-btn">
+                        <span>🚪</span>
+                        <span>Sair</span>
+                    </button>
+                </nav>
+                
+                <div class="mt-auto pt-4 border-t border-red-600">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-red-600 rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <span class="text-white font-semibold">${localStorage.getItem('currentUser')?.charAt(0) || 'U'}</span>
+                        </div>
+                        <p class="text-sm font-medium">${localStorage.getItem('currentUser') || 'Usuário'}</p>
+                        <p class="text-xs text-red-200">Gerente de Relacionamento</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Preencher dados do usuário
+        function populateUserData() {
+            const currentUser = localStorage.getItem('currentUser') || 'Usuário';
+            
+            // Preencher campos do perfil
+            const nomeCompleto = document.getElementById('fullName'); // Changed from 'nomeCompleto' to 'fullName'
+            const email = document.getElementById('email');
+            const telefone = document.getElementById('phone'); // Changed from 'telefone' to 'phone'
+            const departamento = document.getElementById('agency'); // Changed from 'departamento' to 'agency'
+            
+            if (nomeCompleto) nomeCompleto.value = currentUser;
+            if (email) email.value = `${currentUser.toLowerCase().replace(/\s+/g, '.')}@santander.com.br`;
+            if (telefone) telefone.value = '(11) 99999-9999';
+            if (departamento) departamento.value = 'AG001'; // Assuming a default agency value
+        }
+        
+        // Configurar event listeners básicos
+        function setupBasicEventListeners() {
+            const saveProfileBtn = document.getElementById('saveProfileBtn');
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            const exportSettings = document.getElementById('exportSettings');
+            const importSettings = document.getElementById('importSettings');
+            const resetSettings = document.getElementById('resetSettings');
+            const saveAllSettings = document.getElementById('saveAllSettings');
+            
+            if (saveProfileBtn) {
+                saveProfileBtn.addEventListener('click', () => {
+                    alert('Perfil salvo com sucesso!');
+                });
+            }
+            
+            if (changePasswordBtn) {
+                changePasswordBtn.addEventListener('click', () => {
+                    const currentPassword = document.getElementById('currentPassword');
+                    const newPassword = document.getElementById('newPassword');
+                    const confirmPassword = document.getElementById('confirmPassword');
+                    
+                    if (!currentPassword?.value || !newPassword?.value || !confirmPassword?.value) {
+                        alert('Por favor, preencha todos os campos de senha');
+                        return;
+                    }
+                    
+                    if (newPassword.value !== confirmPassword.value) {
+                        alert('As senhas não coincidem');
+                        return;
+                    }
+                    
+                    if (newPassword.value.length < 6) {
+                        alert('A nova senha deve ter pelo menos 6 caracteres');
+                        return;
+                    }
+                    
+                    alert('Senha alterada com sucesso!');
+                    currentPassword.value = '';
+                    newPassword.value = '';
+                    confirmPassword.value = '';
+                });
+            }
+            
+            if (exportSettings) {
+                exportSettings.addEventListener('click', () => {
+                    const settings = {
+                        user: localStorage.getItem('currentUser'),
+                        timestamp: new Date().toISOString(),
+                        theme: 'light',
+                        notifications: true
+                    };
+                    
+                    const dataStr = JSON.stringify(settings, null, 2);
+                    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                    const url = URL.createObjectURL(dataBlob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'configuracoes-finsight.json';
+                    link.click();
+                    URL.revokeObjectURL(url);
+                    
+                    alert('Configurações exportadas com sucesso!');
+                });
+            }
+            
+            if (importSettings) {
+                importSettings.addEventListener('click', () => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = '.json';
+                    input.onchange = (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                try {
+                                    const settings = JSON.parse(e.target.result);
+                                    alert('Configurações importadas com sucesso!');
+                                } catch (error) {
+                                    alert('Erro ao importar configurações. Arquivo inválido.');
+                                }
+                            };
+                            reader.readAsText(file);
+                        }
+                    };
+                    input.click();
+                });
+            }
+            
+            if (resetSettings) {
+                resetSettings.addEventListener('click', () => {
+                    if (confirm('Tem certeza que deseja restaurar as configurações padrão?')) {
+                        alert('Configurações restauradas para valores padrão!');
+                    }
+                });
+            }
+            
+            if (saveAllSettings) {
+                saveAllSettings.addEventListener('click', () => {
+                    alert('Todas as configurações salvas com sucesso!');
+                });
+            }
+        }
+        
+        // Função de logout
+        function logout() {
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+        
+        // Verificar autenticação imediatamente
+        if (!checkAuth()) {
+            // Usuário não autenticado, o redirecionamento será feito pelo checkAuth
+        }
+    </script>
+</body>
+
+</html>

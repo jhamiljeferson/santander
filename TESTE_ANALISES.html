@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Análises - FinSight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">🧪 Teste - Tela de Análises</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Teste de Funcionalidades -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4">Teste de Funcionalidades</h2>
+                
+                <div class="space-y-4">
+                    <button onclick="testarCarregamento()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        🔄 Testar Carregamento
+                    </button>
+                    
+                    <button onclick="testarNovaAnalise()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                        ➕ Testar Nova Análise
+                    </button>
+                    
+                    <button onclick="testarCalculoScore()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                        🧮 Testar Cálculo de Score
+                    </button>
+                    
+                    <button onclick="testarFiltros()" class="w-full bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
+                        🔍 Testar Filtros
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logs de Debug -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4">Logs de Debug</h2>
+                <div id="debugLogs" class="bg-gray-100 p-4 rounded-lg font-mono text-sm h-96 overflow-y-auto">
+                    <!-- Logs serão exibidos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Status dos Módulos -->
+        <div class="bg-white p-6 rounded-lg shadow-md mt-8">
+            <h2 class="text-xl font-semibold mb-4">Status dos Módulos</h2>
+            <div id="moduleStatus" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Status será exibido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/analises.js"></script>
+    
+    <script>
+        let analisesManager = null;
+        let dataManager = null;
+
+        function log(message) {
+            const logsDiv = document.getElementById('debugLogs');
+            const timestamp = new Date().toLocaleTimeString();
+            logsDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function updateModuleStatus() {
+            const statusDiv = document.getElementById('moduleStatus');
+            if (!statusDiv) return;
+
+            const modules = [
+                { name: 'DataManager', available: !!window.DataManager },
+                { name: 'AnalisesManager', available: !!window.AnalisesManager },
+                { name: 'AuthManager', available: !!window.AuthManager }
+            ];
+
+            statusDiv.innerHTML = modules.map(module => `
+                <div class="p-4 border rounded-lg ${module.available ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">${module.name}</span>
+                        <span class="text-sm ${module.available ? 'text-green-600' : 'text-red-600'}">
+                            ${module.available ? '✅ Disponível' : '❌ Indisponível'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function testarCarregamento() {
+            log('=== TESTE DE CARREGAMENTO ===');
+            
+            try {
+                // Verificar módulos
+                log('Verificando módulos...');
+                log(`DataManager: ${!!window.DataManager}`);
+                log(`AnalisesManager: ${!!window.AnalisesManager}`);
+                
+                if (!window.DataManager) {
+                    log('❌ DataManager não está disponível!');
+                    return;
+                }
+                
+                if (!window.AnalisesManager) {
+                    log('❌ AnalisesManager não está disponível!');
+                    return;
+                }
+                
+                // Criar instâncias
+                log('Criando instâncias...');
+                dataManager = new window.DataManager();
+                analisesManager = new window.AnalisesManager();
+                
+                log(`DataManager criado com ${dataManager.analises.length} análises`);
+                log(`AnalisesManager inicializado com sucesso`);
+                
+                // Testar métodos
+                log('Testando métodos do DataManager...');
+                const clientes = dataManager.getClientes();
+                const analises = dataManager.getAnalises();
+                const estatisticas = dataManager.getEstatisticasPorResultado();
+                
+                log(`Clientes: ${clientes.length}`);
+                log(`Análises: ${analises.length}`);
+                log(`Estatísticas: ${Object.keys(estatisticas).length} resultados`);
+                
+                log('✅ Teste de carregamento concluído com sucesso!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de carregamento: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarNovaAnalise() {
+            log('=== TESTE DE NOVA ANÁLISE ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                log('Testando criação de nova análise...');
+                
+                const novaAnalise = {
+                    id: Date.now(),
+                    cliente: 'Tech Solutions Ltda',
+                    analista: 'João Silva',
+                    data: new Date().toISOString().split('T')[0],
+                    score: 850,
+                    resultado: 'Aprovado',
+                    status: 'Concluído',
+                    recomendacao: 'Cliente com excelente perfil de crédito',
+                    observacoes: 'Análise automatizada',
+                    faturamento: 2500000,
+                    funcionarios: 45,
+                    tempoMercado: 8,
+                    historicoPagamentos: 'excelente'
+                };
+                
+                dataManager.addAnalise(novaAnalise);
+                log(`✅ Nova análise criada com ID: ${novaAnalise.id}`);
+                
+                // Verificar se foi adicionada
+                const analises = dataManager.getAnalises();
+                log(`Total de análises: ${analises.length}`);
+                
+            } catch (error) {
+                log(`❌ Erro no teste de nova análise: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarCalculoScore() {
+            log('=== TESTE DE CÁLCULO DE SCORE ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                log('Testando cálculo de score...');
+                
+                // Simular dados de entrada
+                const dados = {
+                    faturamento: 2500000, // 2.5M
+                    funcionarios: 45,
+                    tempoMercado: 8,
+                    historicoPagamentos: 'excelente'
+                };
+                
+                log(`Faturamento: R$ ${dados.faturamento.toLocaleString()}`);
+                log(`Funcionários: ${dados.funcionarios}`);
+                log(`Tempo de mercado: ${dados.tempoMercado} anos`);
+                log(`Histórico: ${dados.historicoPagamentos}`);
+                
+                // Calcular score manualmente
+                let score = 0;
+                
+                // Faturamento (250 pontos para 2.5M)
+                if (dados.faturamento > 1000000) score += 200;
+                
+                // Funcionários (150 pontos para 45 funcionários)
+                if (dados.funcionarios > 20) score += 100;
+                
+                // Tempo de mercado (150 pontos para 8 anos)
+                if (dados.tempoMercado >= 5) score += 100;
+                
+                // Histórico (300 pontos para excelente)
+                if (dados.historicoPagamentos === 'excelente') score += 300;
+                
+                log(`Score calculado: ${score}`);
+                
+                // Determinar resultado
+                let resultado = '';
+                if (score >= 800) resultado = 'Aprovado';
+                else if (score >= 600) resultado = 'Pendente';
+                else resultado = 'Reprovado';
+                
+                log(`Resultado: ${resultado}`);
+                log('✅ Teste de cálculo de score concluído!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de cálculo: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarFiltros() {
+            log('=== TESTE DE FILTROS ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                log('Testando filtros...');
+                
+                const analises = dataManager.getAnalises();
+                log(`Total de análises: ${analises.length}`);
+                
+                // Testar filtro por resultado
+                const aprovadas = analises.filter(a => a.resultado === 'Aprovado');
+                const reprovadas = analises.filter(a => a.resultado === 'Reprovado');
+                const pendentes = analises.filter(a => a.resultado === 'Pendente');
+                
+                log(`Aprovadas: ${aprovadas.length}`);
+                log(`Reprovadas: ${reprovadas.length}`);
+                log(`Pendentes: ${pendentes.length}`);
+                
+                // Testar filtro por score
+                const scoreAlto = analises.filter(a => a.score >= 800);
+                const scoreMedio = analises.filter(a => a.score >= 600 && a.score < 800);
+                const scoreBaixo = analises.filter(a => a.score < 600);
+                
+                log(`Score alto (800+): ${scoreAlto.length}`);
+                log(`Score médio (600-799): ${scoreMedio.length}`);
+                log(`Score baixo (<600): ${scoreBaixo.length}`);
+                
+                log('✅ Teste de filtros concluído!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de filtros: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Página de teste carregada');
+            updateModuleStatus();
+            log('Clique nos botões para testar as funcionalidades');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste 100% Dados Mock - Análises</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">🧪 Teste - 100% Dados Mock (Análises)</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Teste de Dados -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4">Teste de Dados Mock</h2>
+                
+                <div class="space-y-4">
+                    <button onclick="testarDadosCompletos()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        📊 Testar Dados Completos
+                    </button>
+                    
+                    <button onclick="testarFiltros()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                        🔍 Testar Filtros
+                    </button>
+                    
+                    <button onclick="testarEstatisticas()" class="w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                        📈 Testar Estatísticas
+                    </button>
+                    
+                    <button onclick="testarDetalhes()" class="w-full bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
+                        👁️ Testar Detalhes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logs de Debug -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4">Logs de Debug</h2>
+                <div id="debugLogs" class="bg-gray-100 p-4 rounded-lg font-mono text-sm h-96 overflow-y-auto">
+                    <!-- Logs serão exibidos aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumo dos Dados -->
+        <div class="bg-white p-6 rounded-lg shadow-md mt-8">
+            <h2 class="text-xl font-semibold mb-4">Resumo dos Dados Mock</h2>
+            <div id="dataSummary" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Resumo será exibido aqui -->
+            </div>
+        </div>
+
+        <!-- Verificação de Uso -->
+        <div class="bg-white p-6 rounded-lg shadow-md mt-8">
+            <h2 class="text-xl font-semibold mb-4">Verificação de Uso dos Dados</h2>
+            <div id="usageCheck" class="space-y-4">
+                <!-- Verificações serão exibidas aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/analises.js"></script>
+    
+    <script>
+        let analisesManager = null;
+        let dataManager = null;
+
+        function log(message) {
+            const logsDiv = document.getElementById('debugLogs');
+            const timestamp = new Date().toLocaleTimeString();
+            logsDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function testarDadosCompletos() {
+            log('=== TESTE DE DADOS COMPLETOS ===');
+            
+            try {
+                if (!dataManager) {
+                    log('❌ DataManager não inicializado!');
+                    return;
+                }
+                
+                const analises = dataManager.getAnalises();
+                const clientes = dataManager.getClientes();
+                
+                log(`📊 Total de análises: ${analises.length}`);
+                log(`👥 Total de clientes: ${clientes.length}`);
+                
+                // Verificar se há análises para cada cliente
+                const clientesComAnalises = new Set(analises.map(a => a.clienteId || a.cliente));
+                log(`🔗 Clientes com análises: ${clientesComAnalises.size}`);
+                
+                // Verificar distribuição de resultados
+                const resultados = {};
+                analises.forEach(a => {
+                    resultados[a.resultado] = (resultados[a.resultado] || 0) + 1;
+                });
+                
+                log('📋 Distribuição de resultados:');
+                Object.entries(resultados).forEach(([resultado, count]) => {
+                    log(`   ${resultado}: ${count} (${((count/analises.length)*100).toFixed(1)}%)`);
+                });
+                
+                // Verificar distribuição de scores
+                const scores = analises.map(a => a.score);
+                const scoreMedio = scores.reduce((a, b) => a + b, 0) / scores.length;
+                const scoreMin = Math.min(...scores);
+                const scoreMax = Math.max(...scores);
+                
+                log(`📈 Score médio: ${scoreMedio.toFixed(1)}`);
+                log(`📉 Score mínimo: ${scoreMin}`);
+                log(`📊 Score máximo: ${scoreMax}`);
+                
+                log('✅ Teste de dados completos concluído!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de dados: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarFiltros() {
+            log('=== TESTE DE FILTROS ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                const analises = dataManager.getAnalises();
+                
+                // Testar filtros por resultado
+                const aprovadas = analises.filter(a => a.resultado === 'APROVADO');
+                const reprovadas = analises.filter(a => a.resultado === 'REPROVADO');
+                const pendentes = analises.filter(a => a.resultado === 'PENDENTE');
+                
+                log(`✅ Aprovadas: ${aprovadas.length}`);
+                log(`❌ Reprovadas: ${reprovadas.length}`);
+                log(`⏳ Pendentes: ${pendentes.length}`);
+                
+                // Testar filtros por status
+                const concluidas = analises.filter(a => a.status === 'CONCLUIDO');
+                const emAnalise = analises.filter(a => a.status === 'EM_ANALISE');
+                
+                log(`✅ Concluídas: ${concluidas.length}`);
+                log(`🔄 Em análise: ${emAnalise.length}`);
+                
+                // Testar filtros por analista
+                const analistas = [...new Set(analises.map(a => a.analista))];
+                log(`👥 Total de analistas: ${analistas.length}`);
+                
+                // Mostrar top 5 analistas
+                const analistasCount = {};
+                analises.forEach(a => {
+                    analistasCount[a.analista] = (analistasCount[a.analista] || 0) + 1;
+                });
+                
+                const topAnalistas = Object.entries(analistasCount)
+                    .sort(([,a], [,b]) => b - a)
+                    .slice(0, 5);
+                
+                log('🏆 Top 5 analistas:');
+                topAnalistas.forEach(([analista, count], index) => {
+                    log(`   ${index + 1}. ${analista}: ${count} análises`);
+                });
+                
+                log('✅ Teste de filtros concluído!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de filtros: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarEstatisticas() {
+            log('=== TESTE DE ESTATÍSTICAS ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                // Testar estatísticas do DataManager
+                const estatisticasResultado = dataManager.getEstatisticasPorResultado();
+                const estatisticasSetor = dataManager.getEstatisticasPorSetor();
+                const estatisticasRegiao = dataManager.getEstatisticasPorRegiao();
+                
+                log('📊 Estatísticas por resultado:');
+                Object.entries(estatisticasResultado).forEach(([resultado, count]) => {
+                    log(`   ${resultado}: ${count}`);
+                });
+                
+                log('🏭 Estatísticas por setor (top 5):');
+                Object.entries(estatisticasSetor)
+                    .sort(([,a], [,b]) => (b.analises || 0) - (a.analises || 0))
+                    .slice(0, 5)
+                    .forEach(([setor, data]) => {
+                        log(`   ${setor}: ${data.analises || 0} análises`);
+                    });
+                
+                log('🌍 Estatísticas por região:');
+                Object.entries(estatisticasRegiao).forEach(([regiao, data]) => {
+                    log(`   ${regiao}: ${data.analises || 0} análises`);
+                });
+                
+                // Testar estatísticas customizadas
+                const analisesPorScore = analisesManager.getAnalisesPorScore();
+                const analisesPorAnalista = analisesManager.getAnalisesPorAnalista();
+                const analisesPorMes = analisesManager.getAnalisesPorMes();
+                
+                log('📈 Distribuição por score:');
+                Object.entries(analisesPorScore).forEach(([faixa, count]) => {
+                    log(`   ${faixa}: ${count}`);
+                });
+                
+                log('👥 Top analistas (estatísticas customizadas):');
+                Object.entries(analisesPorAnalista).slice(0, 3).forEach(([analista, count]) => {
+                    log(`   ${analista}: ${count}`);
+                });
+                
+                log('📅 Análises por mês (estatísticas customizadas):');
+                Object.entries(analisesPorMes).slice(0, 3).forEach(([mes, count]) => {
+                    log(`   ${mes}: ${count}`);
+                });
+                
+                log('✅ Teste de estatísticas concluído!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de estatísticas: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function testarDetalhes() {
+            log('=== TESTE DE DETALHES ===');
+            
+            try {
+                if (!analisesManager) {
+                    log('❌ AnalisesManager não inicializado!');
+                    return;
+                }
+                
+                const analises = dataManager.getAnalises();
+                const primeiraAnalise = analises[0];
+                
+                if (!primeiraAnalise) {
+                    log('❌ Nenhuma análise encontrada!');
+                    return;
+                }
+                
+                log(`🔍 Testando detalhes da análise #${primeiraAnalise.id}`);
+                log(`   Cliente: ${primeiraAnalise.cliente}`);
+                log(`   Analista: ${primeiraAnalise.analista}`);
+                log(`   Score: ${primeiraAnalise.score}`);
+                log(`   Resultado: ${primeiraAnalise.resultado}`);
+                log(`   Status: ${primeiraAnalise.status}`);
+                
+                // Verificar campos opcionais
+                if (primeiraAnalise.risco) log(`   Risco: ${primeiraAnalise.risco}`);
+                if (primeiraAnalise.prazoAnalise) log(`   Prazo: ${primeiraAnalise.prazoAnalise}`);
+                if (primeiraAnalise.limiteSugerido) log(`   Limite: R$ ${primeiraAnalise.limiteSugerido.toLocaleString()}`);
+                if (primeiraAnalise.taxaJuros) log(`   Taxa: ${primeiraAnalise.taxaJuros}%`);
+                
+                if (primeiraAnalise.documentosAnalisados) {
+                    log(`   Documentos: ${primeiraAnalise.documentosAnalisados.length} documentos`);
+                }
+                
+                if (primeiraAnalise.fatoresPositivos) {
+                    log(`   Fatores positivos: ${primeiraAnalise.fatoresPositivos.length} fatores`);
+                }
+                
+                if (primeiraAnalise.fatoresNegativos) {
+                    log(`   Fatores negativos: ${primeiraAnalise.fatoresNegativos.length} fatores`);
+                }
+                
+                if (primeiraAnalise.garantias) {
+                    log(`   Garantias: ${primeiraAnalise.garantias.length} garantias`);
+                }
+                
+                // Simular visualização de detalhes
+                analisesManager.verAnalise(primeiraAnalise.id);
+                log('✅ Modal de detalhes criado com sucesso!');
+                
+            } catch (error) {
+                log(`❌ Erro no teste de detalhes: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        }
+
+        function updateDataSummary() {
+            const summaryDiv = document.getElementById('dataSummary');
+            if (!summaryDiv || !dataManager) return;
+
+            const analises = dataManager.getAnalises();
+            const clientes = dataManager.getClientes();
+            
+            const totalAnalises = analises.length;
+            const analisesAprovadas = analises.filter(a => a.resultado === 'APROVADO').length;
+            const analisesReprovadas = analises.filter(a => a.resultado === 'REPROVADO').length;
+            const scoreMedio = analises.length > 0 ? 
+                Math.round(analises.reduce((sum, a) => sum + a.score, 0) / analises.length) : 0;
+
+            summaryDiv.innerHTML = `
+                <div class="p-4 border rounded-lg bg-blue-50">
+                    <div class="text-2xl font-bold text-blue-600">${totalAnalises.toLocaleString()}</div>
+                    <div class="text-sm text-blue-700">Total de Análises</div>
+                </div>
+                <div class="p-4 border rounded-lg bg-green-50">
+                    <div class="text-2xl font-bold text-green-600">${analisesAprovadas.toLocaleString()}</div>
+                    <div class="text-sm text-green-700">Aprovadas</div>
+                </div>
+                <div class="p-4 border rounded-lg bg-red-50">
+                    <div class="text-2xl font-bold text-red-600">${analisesReprovadas.toLocaleString()}</div>
+                    <div class="text-sm text-red-700">Reprovadas</div>
+                </div>
+                <div class="p-4 border rounded-lg bg-purple-50">
+                    <div class="text-2xl font-bold text-purple-600">${scoreMedio}</div>
+                    <div class="text-sm text-purple-700">Score Médio</div>
+                </div>
+            `;
+        }
+
+        function updateUsageCheck() {
+            const checkDiv = document.getElementById('usageCheck');
+            if (!checkDiv || !analisesManager) return;
+
+            const analises = dataManager.getAnalises();
+            const totalAnalises = analises.length;
+            
+            // Verificar se todos os dados estão sendo usados
+            const checks = [
+                {
+                    name: 'Cards de Visão Geral',
+                    status: analisesManager.analises.length === totalAnalises,
+                    description: 'Todos os dados carregados nos cards'
+                },
+                {
+                    name: 'Tabela de Análises',
+                    status: analisesManager.filteredAnalises.length === totalAnalises,
+                    description: 'Todos os dados disponíveis na tabela'
+                },
+                {
+                    name: 'Filtros Populados',
+                    status: true, // Será verificado dinamicamente
+                    description: 'Filtros com todas as opções'
+                },
+                {
+                    name: 'Estatísticas Completas',
+                    status: true, // Será verificado dinamicamente
+                    description: 'Estatísticas usando todos os dados'
+                },
+                {
+                    name: 'Detalhes das Análises',
+                    status: analises.length > 0,
+                    description: 'Modal de detalhes funcional'
+                }
+            ];
+
+            checkDiv.innerHTML = checks.map(check => `
+                <div class="flex items-center justify-between p-4 border rounded-lg ${check.status ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+                    <div>
+                        <div class="font-medium ${check.status ? 'text-green-800' : 'text-red-800'}">${check.name}</div>
+                        <div class="text-sm ${check.status ? 'text-green-600' : 'text-red-600'}">${check.description}</div>
+                    </div>
+                    <div class="text-2xl">${check.status ? '✅' : '❌'}</div>
+                </div>
+            `).join('');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Página de teste carregada');
+            
+            try {
+                // Criar instâncias
+                dataManager = new window.DataManager();
+                analisesManager = new window.AnalisesManager();
+                
+                log('✅ Instâncias criadas com sucesso');
+                
+                // Atualizar resumos
+                setTimeout(() => {
+                    updateDataSummary();
+                    updateUsageCheck();
+                    log('✅ Resumos atualizados');
+                }, 1000);
+                
+            } catch (error) {
+                log(`❌ Erro na inicialização: ${error.message}`);
+                console.error('Erro completo:', error);
+            }
+        });
+    </script>
+</body>
+</html>

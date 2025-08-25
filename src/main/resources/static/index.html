@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinSight - Redirecionando...</title>
+    <script>
+        // Verificar se o usuário está autenticado
+        if (localStorage.getItem('isAuthenticated') === 'true') {
+            // Se estiver logado, redirecionar para o dashboard
+            window.location.href = 'dashboard.html';
+        } else {
+            // Se não estiver logado, redirecionar para o login
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; font-family: Arial, sans-serif;">
+        <div style="text-align: center;">
+            <h1 style="color: #dc2626; margin-bottom: 20px;">FinSight</h1>
+            <p>Redirecionando...</p>
+            <div style="margin-top: 20px;">
+                <a href="login.html" style="color: #dc2626; text-decoration: none;">Clique aqui se não for redirecionado automaticamente</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

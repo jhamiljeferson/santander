@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clientes - FinSight Santander</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="bg-red-800 w-64 min-h-screen p-4 text-white">
+            <!-- Sidebar será renderizado pelo NavigationManager -->
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <header class="bg-red-700 text-white p-6 rounded-lg mb-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold">Gestão de Clientes</h2>
+                        <p class="text-red-100 mt-1">Visualize e gerencie todos os clientes PJ do sistema</p>
+                    </div>
+                    <button id="newClientBtn" class="bg-white text-red-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        + Novo Cliente
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" id="overviewCards">
+                <!-- Cards serão renderizados via JavaScript -->
+            </section>
+
+            <!-- Filtros e Busca -->
+            <section class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-lg font-semibold mb-4">Filtros e Busca</h3>
+                <div class="flex flex-wrap gap-4 items-center">
+                    <input type="text" id="searchInput" placeholder="Pesquisar por nome ou CNPJ..." class="flex-1 min-w-[200px] p-3 border border-gray-300 rounded-lg" />
+                    <select id="filterPerfil" class="p-3 border border-gray-300 rounded-lg">
+                        <option value="">Todos os Perfis</option>
+                        <option value="Início">Início</option>
+                        <option value="Expansão">Expansão</option>
+                        <option value="Madura">Madura</option>
+                        <option value="Declínio">Declínio</option>
+                    </select>
+                    <select id="filterRegiao" class="p-3 border border-gray-300 rounded-lg">
+                        <option value="">Todas as Regiões</option>
+                        <option value="Sudeste">Sudeste</option>
+                        <option value="Sul">Sul</option>
+                        <option value="Nordeste">Nordeste</option>
+                        <option value="Centro-Oeste">Centro-Oeste</option>
+                        <option value="Norte">Norte</option>
+                    </select>
+                    <select id="filterSetor" class="p-3 border border-gray-300 rounded-lg">
+                        <option value="">Todos os Setores</option>
+                        <option value="Tecnologia">Tecnologia</option>
+                        <option value="Indústria">Indústria</option>
+                        <option value="Varejo">Varejo</option>
+                        <option value="Construção">Construção</option>
+                        <option value="Agronegócio">Agronegócio</option>
+                    </select>
+                    <button id="applyFiltersBtn" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">
+                        🔍 Aplicar Filtros
+                    </button>
+                    <button id="toggleViewBtn" class="px-4 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                        📊 Alterar Exibição
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Clientes -->
+            <section id="clientesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dados serão inseridos via JavaScript -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Novo Cliente -->
+    <div id="newClientModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl">
+                <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold">Novo Cliente PJ</h3>
+                    <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                        <span class="text-2xl">&times;</span>
+                    </button>
+                </div>
+                
+                <form id="newClientForm" class="p-6 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Razão Social *</label>
+                            <input type="text" id="razaoSocial" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome Fantasia</label>
+                            <input type="text" id="nomeFantasia" class="w-full p-3 border border-gray-300 rounded-lg">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CNPJ *</label>
+                            <input type="text" id="cnpj" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="00.000.000/0000-00" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Data de Abertura</label>
+                            <input type="date" id="dataAbertura" class="w-full p-3 border border-gray-300 rounded-lg">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ramo de Atividade</label>
+                            <select id="ramoAtividade" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="">Selecione...</option>
+                                <option value="Tecnologia">Tecnologia</option>
+                                <option value="Indústria">Indústria</option>
+                                <option value="Varejo">Varejo</option>
+                                <option value="Construção">Construção</option>
+                                <option value="Agronegócio">Agronegócio</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Educação">Educação</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Porte da Empresa</label>
+                            <select id="porteEmpresa" class="w-full p-3 border border-gray-300 rounded-lg">
+                                <option value="">Selecione...</option>
+                                <option value="Pequena">Pequena</option>
+                                <option value="Média">Média</option>
+                                <option value="Grande">Grande</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Faturamento Anual</label>
+                            <input type="number" id="faturamentoAnual" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Número de Funcionários</label>
+                            <input type="number" id="funcionarios" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" id="cancelBtn" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            Salvar Cliente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Cliente -->
+    <div id="clienteDetalhesModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-semibold">Detalhes do Cliente</h3>
+                    <button id="closeDetalhesModalBtn" class="text-gray-400 hover:text-gray-600">
+                        <span class="text-2xl">&times;</span>
+                    </button>
+                </div>
+                
+                <div id="clienteDetalhesContent" class="p-6">
+                    <!-- Conteúdo será preenchido via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/clientes.js"></script>
+    
+    <script>
+        // Sistema de inicialização da página de Clientes
+        console.log('=== INICIANDO PÁGINA DE CLIENTES ===');
+        
+        // Verificar autenticação primeiro
+        function checkAuth() {
+            const authStatus = localStorage.getItem('isAuthenticated');
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (authStatus !== 'true' || !currentUser) {
+                console.log('Usuário não autenticado, redirecionando para login...');
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            console.log('Usuário autenticado:', currentUser);
+            return true;
+        }
+        
+        // Inicializar página quando DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM carregado, verificando autenticação...');
+            
+            if (!checkAuth()) {
+                return;
+            }
+            
+            try {
+                // Verificar se todos os módulos estão disponíveis
+                if (window.ClientesManager) {
+                    console.log('ClientesManager disponível, criando instância...');
+                    window.clientesManager = new window.ClientesManager();
+                    console.log('Página de clientes inicializada com sucesso!');
+                } else {
+                    console.error('ClientesManager não está disponível!');
+                    // Fallback: inicialização manual
+                    initializeManualClientes();
+                }
+            } catch (error) {
+                console.error('Erro ao inicializar página de clientes:', error);
+                // Fallback: inicialização manual
+                initializeManualClientes();
+            }
+        });
+        
+        // Função de fallback para inicialização manual
+        function initializeManualClientes() {
+            console.log('Inicializando página de clientes manual...');
+            
+            // Configurar navegação básica
+            setupBasicNavigation();
+            
+            // Renderizar dados básicos
+            renderBasicClientes();
+            
+            // Configurar event listeners básicos
+            setupBasicEventListeners();
+        }
+        
+        // Configurar navegação básica
+        function setupBasicNavigation() {
+            const sidebar = document.querySelector('aside');
+            if (!sidebar) return;
+            
+            sidebar.innerHTML = `
+                <div class="mb-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-xl font-bold text-red-600">S</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold">FinSight</h1>
+                            <p class="text-xs text-red-200">Santander</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="flex flex-col gap-2">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="clientes.html" class="nav-link active">
+                        <span>👥</span>
+                        <span>Clientes</span>
+                    </a>
+                    <a href="analises.html" class="nav-link">
+                        <span>🔍</span>
+                        <span>Análises</span>
+                    </a>
+                    <a href="configuracoes.html" class="nav-link">
+                        <span>⚙️</span>
+                        <span>Configurações</span>
+                    </a>
+                    <div class="border-t border-red-600 my-4"></div>
+                    <button onclick="logout()" class="logout-btn">
+                        <span>🚪</span>
+                        <span>Sair</span>
+                    </button>
+                </nav>
+                
+                <div class="mt-auto pt-4 border-t border-red-600">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-red-600 rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <span class="text-white font-semibold">${localStorage.getItem('currentUser')?.charAt(0) || 'U'}</span>
+                        </div>
+                        <p class="text-sm font-medium">${localStorage.getItem('currentUser') || 'Usuário'}</p>
+                        <p class="text-xs text-red-200">Gerente de Relacionamento</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Renderizar dados básicos de clientes
+        function renderBasicClientes() {
+            // Dados mock básicos
+            const clientes = [
+                { nome: "Tech Solution LTDA", cnpj: "12.145.167/90-78", perfil: "Expansão", score: 780, status: "Ativo" },
+                { nome: "Alpha Indústria", cnpj: "33.987.654/00-12", perfil: "Declínio", score: 650, status: "Ativo" },
+                { nome: "Beta Comércio ME", cnpj: "55.321.654/11-22", perfil: "Início", score: 720, status: "Ativo" },
+                { nome: "Delta Tech S/A", cnpj: "79.634.123/45-67", perfil: "Madura", score: 810, status: "Ativo" },
+                { nome: "Logística Forte", cnpj: "20.123.456/78-90", perfil: "Expansão", score: 750, status: "Ativo" }
+            ];
+            
+            const container = document.getElementById('clientesContainer');
+            if (!container) return;
+            
+            container.innerHTML = clientes.map(cliente => `
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">${cliente.nome}</h3>
+                            <p class="text-sm text-gray-600">CNPJ: ${cliente.cnpj}</p>
+                        </div>
+                        <span class="px-2 py-1 text-xs font-semibold rounded-full ${
+                            cliente.score >= 700 ? 'bg-green-100 text-green-800' : 
+                            cliente.score >= 600 ? 'bg-yellow-100 text-yellow-800' : 
+                            'bg-red-100 text-red-800'
+                        }">
+                            Score: ${cliente.score}
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm"><span class="font-medium">Perfil:</span> ${cliente.perfil}</p>
+                        <p class="text-sm"><span class="font-medium">Status:</span> ${cliente.status}</p>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button class="text-blue-600 hover:text-blue-900 text-sm font-medium">👁️ Ver</button>
+                        <button class="text-green-600 hover:text-green-900 text-sm font-medium">✏️ Editar</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Renderizar cards de overview
+            const overviewContainer = document.getElementById('overviewCards');
+            if (overviewContainer) {
+                overviewContainer.innerHTML = `
+                    <div class="bg-white p-4 rounded-lg shadow-md">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-blue-600">${clientes.length}</p>
+                            <p class="text-sm text-gray-600">Total de Clientes</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-green-600">${Math.round(clientes.reduce((sum, c) => sum + c.score, 0) / clientes.length)}</p>
+                            <p class="text-sm text-gray-600">Score Médio</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Configurar event listeners básicos
+        function setupBasicEventListeners() {
+            const newClientBtn = document.getElementById('newClientBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const newClientModal = document.getElementById('newClientModal');
+            
+            if (newClientBtn) {
+                newClientBtn.addEventListener('click', () => {
+                    if (newClientModal) {
+                        newClientModal.classList.remove('hidden');
+                    }
+                });
+            }
+            
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', () => {
+                    if (newClientModal) {
+                        newClientModal.classList.add('hidden');
+                    }
+                });
+            }
+            
+            // Fechar modal ao clicar fora
+            if (newClientModal) {
+                newClientModal.addEventListener('click', (e) => {
+                    if (e.target === newClientModal) {
+                        newClientModal.classList.add('hidden');
+                    }
+                });
+            }
+        }
+        
+        // Função de logout
+        function logout() {
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+        
+        // Verificar autenticação imediatamente
+        if (!checkAuth()) {
+            // Usuário não autenticado, o redirecionamento será feito pelo checkAuth
+        }
+    </script>
+</body>
+
+</html>
